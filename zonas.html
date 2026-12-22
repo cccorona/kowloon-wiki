@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zonas y clima — Kowloon Vertical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap brand-row">
+      <div>
+        <p class="eyebrow">Guía del Consejo Interno</p>
+        <h1><a href="index.html">Kowloon Vertical</a></h1>
+      </div>
+      <p class="tagline">Manual ilustrado de supervivencia, construcción vertical y gobierno del bloque</p>
+    </div>
+  </header>
+  <nav class="site" aria-label="Navegación principal">
+    <div class="wrap nav-list"><a href="index.html">Inicio</a><a href="guia.html">Cómo jugar</a><a href="modulos.html">Módulos</a><a href="leyes.html">Leyes</a><a href="zonas.html" class="active">Zonas y clima</a><a href="crisis.html">Crisis</a></div>
+  </nav>
+  <main class="wrap">
+
+<h2>Zonas por altura y clima</h2>
+<p class="lead">Construir en planta baja no se comporta igual que construir cerca del cielo. La torre se divide en tres estratos con condiciones ambientales propias:</p>
+
+<div class="tower-stack">
+<section class="zone-band zone-azoteas" id="zona-azoteas">
+  <div class="zone-head">
+    <h3>Las Azoteas</h3>
+    <span class="badge">Pisos 14 a 29</span>
+  </div>
+  <div class="zone-metrics">
+    <span class="pill">Luz solar: <strong>100%</strong></span>
+    <span class="pill">Humedad: <strong>0%</strong></span>
+    <span class="pill">Exposición al viento: <strong>100%</strong></span>
+  </div>
+  <p><strong>Impacto directo:</strong> Disipa automáticamente el humo de talleres y generadores. La Choza de azotea recibe +10 a las condiciones de vida aquí, pero todos los módulos del estrato reciben daño completo de Tifón.</p>
+  <p><strong>Cómo aprovechar esta zona:</strong> Ideal para huertos, recolectores de lluvia, chozas y generadores ruidosos o con humo, siempre escoltados por Vigas de acero contra tifones.</p>
+</section>
+
+<section class="zone-band zone-laberinto" id="zona-laberinto">
+  <div class="zone-head">
+    <h3>El Laberinto</h3>
+    <span class="badge">Pisos 4 a 13</span>
+  </div>
+  <div class="zone-metrics">
+    <span class="pill">Luz solar: <strong>40%</strong></span>
+    <span class="pill">Humedad: <strong>30%</strong></span>
+    <span class="pill">Exposición al viento: <strong>20%</strong></span>
+  </div>
+  <p><strong>Impacto directo:</strong> Estrato intermedio sin penalización ambiental base. Las viviendas rinden en su valor normal y solo los bordes laterales (columnas 0 y 15) quedan expuestos al Tifón.</p>
+  <p><strong>Cómo aprovechar esta zona:</strong> Es el mejor lugar para concentrar Pisos estándar, clínicas, puestos de comida y servicios. Mantén bombas de agua cada 5 pisos y evita cargar todo en una sola escalera.</p>
+</section>
+
+<section class="zone-band zone-pozo" id="zona-pozo">
+  <div class="zone-head">
+    <h3>El Pozo</h3>
+    <span class="badge">Pisos 0 a 3</span>
+  </div>
+  <div class="zone-metrics">
+    <span class="pill">Luz solar: <strong>0%</strong></span>
+    <span class="pill">Humedad: <strong>80%</strong></span>
+    <span class="pill">Exposición al viento: <strong>0%</strong></span>
+  </div>
+  <p><strong>Impacto directo:</strong> Sin luz solar y con humedad extrema: todas las viviendas construidas aquí sufren -10 a las condiciones de vida locales. En cambio, está protegido del viento salvo en los bordes extremos.</p>
+  <p><strong>Cómo aprovechar esta zona:</strong> Reserva la planta baja para el Pozo ilegal, la Cámara del consejo, talleres y cimientos reforzados. Mueve las viviendas hacia arriba en cuanto puedas.</p>
+</section>
+
+</div>
+
+<h2>Estados del clima</h2>
+<p>Cada amanecer se sortea el clima del día. La lluvia afecta directamente a los <a href="modulos.html#rain_catcher">Recolectores de lluvia</a> y el Tifón pone a prueba la resistencia de tus muros expuestos.</p>
+<div class="cards-3">
+<article class="card">
+  <h3>Llovizna</h3>
+  <p class="eyebrow">Clima habitual</p>
+  <p>Estado base del bloque. Cada Recolector de lluvia produce 6 de agua al día.</p>
+</article>
+
+<article class="card">
+  <h3>Lluvia fuerte</h3>
+  <p class="eyebrow">20% diario cuando no hay crisis climática (dura 1 día)</p>
+  <p>Triplica la recolección en techos: cada Recolector de lluvia pasa de 6 a 18 de agua ese día.</p>
+</article>
+
+<article class="card">
+  <h3>Tifón</h3>
+  <p class="eyebrow">Activo durante la crisis de Tifón (dura 1 día)</p>
+  <p>Cada Recolector de lluvia produce 18 de agua, pero el viento castiga la integridad de todos los módulos expuestos.</p>
+</article>
+
+</div>
+
+  </main>
+  <footer class="site">
+    <div class="wrap footer-row">
+      <span>Kowloon Vertical — Guía del jugador sincronizada con las reglas del juego.</span>
+      <span class="footer-links">
+        <a href="gdd.html">Documento de diseño completo (GDD)</a>
+        <a href="baseline.html">Referencia de simulación</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

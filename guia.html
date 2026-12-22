@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo jugar — Kowloon Vertical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap brand-row">
+      <div>
+        <p class="eyebrow">Guía del Consejo Interno</p>
+        <h1><a href="index.html">Kowloon Vertical</a></h1>
+      </div>
+      <p class="tagline">Manual ilustrado de supervivencia, construcción vertical y gobierno del bloque</p>
+    </div>
+  </header>
+  <nav class="site" aria-label="Navegación principal">
+    <div class="wrap nav-list"><a href="index.html">Inicio</a><a href="guia.html" class="active">Cómo jugar</a><a href="modulos.html">Módulos</a><a href="leyes.html">Leyes</a><a href="zonas.html">Zonas y clima</a><a href="crisis.html">Crisis</a></div>
+  </nav>
+  <main class="wrap">
+
+<h2>Cómo jugar a Kowloon Vertical</h2>
+<p class="lead">Cada día dura <strong>144 ticks</strong> de gestión diurna seguidos de una <strong>resolución nocturna</strong> donde se cobra el mantenimiento, se reparte comida y agua, se evalúan enfermedades, crimen, incendios, sobrecargas estructurales y eventos del amanecer.</p>
+
+<div class="jump-bar">
+  <a href="#construccion">Construcción y física</a>
+  <a href="#redes">Redes y eficiencia</a>
+  <a href="#poblacion">Población, salud e incendios</a>
+  <a href="#economia">Economía, corrupción y pandillas</a>
+  <a href="#ejes">Ejes y derrotas</a>
+  <a href="#modos">Modos de juego</a>
+</div>
+
+<section class="guide-block" id="construccion">
+  <h3>1. Cómo se construye y física estructural</h3>
+  <p>El bloque mide <strong>16 celdas de ancho por 30 pisos de alto</strong> (del piso 0 al 29). No puedes flotar cuartos en el aire ni apilar peso infinito sobre muros débiles:</p>
+  <ul>
+    <li><strong>Regla estricta de soporte:</strong> para construir encima de un módulo, el módulo inferior debe estar <strong>Operativo</strong>, tener <strong>integridad mayor que 0</strong>, permitir construcción superior y tener capacidad de carga mayor que 0.</li>
+    <li><strong>Peso y sobrecarga:</strong> cada módulo tiene un peso y una capacidad de carga máxima. El peso de todos los pisos superiores se suma sobre la columna inferior. Si un módulo queda <strong>sobrecargado</strong>, pierde <strong>10 de integridad cada noche</strong> hasta romperse.</li>
+    <li><strong>Voladizos (salientes):</strong> puedes sobresalir como máximo <strong>1 celda horizontal</strong> sin soporte directo debajo, siempre que haya un módulo lateral que lo ancle. Ese anclaje recibe <strong>1,5 veces</strong> la carga de la columna en voladizo.</li>
+    <li><strong>Puentes colgantes:</strong> cruzan 2 celdas sobre el vacío apoyados en dos anclajes laterales. No permiten construir encima y si cae cualquiera de sus dos anclajes, el puente colapsa en ese mismo tick.</li>
+    <li><strong>Colapso en cadena:</strong> cuando un módulo llega a 0 de integridad, se destruye (+4 de chatarra libre de corrupción) e inflige <strong>-50 de integridad</strong> a los módulos en contacto arriba y abajo, propagándose en cadena.</li>
+    <li><strong>Demolición:</strong> demoler tarda <strong>2 ticks</strong>, requiere 1 trabajador sano libre con ruta peatonal y devuelve la mitad del coste en chatarra (sin desvío por corrupción).</li>
+  </ul>
+  <div class="callout">
+    <strong>Consejo de obra:</strong> coloca <a href="modulos.html#steel_beam">Vigas de acero</a> (capacidad 25) bajo tus columnas más altas y junto a bordes expuestos para aguantar tanto el peso como los tifones.
+  </div>
+</section>
+
+<section class="guide-block" id="redes">
+  <h3>2. Redes de tránsito, agua y electricidad</h3>
+  <p>Todo módulo necesita estar conectado para funcionar bien. Las tres redes se recalculan al instante cada vez que construyes, demueles o ocurre un colapso:</p>
+  <ul>
+    <li><strong>Red peatonal y eficiencia laboral:</strong> los vecinos caminan desde su vivienda hasta su trabajo por pasillos, escaleras, puentes y cuartos transitables (las Vigas de acero no son transitables). Si la distancia es de <strong>0 a 18 celdas</strong>, rinden al <strong>100%</strong>; si supera 18 celdas, bajan al <strong>70%</strong>; sin ruta, producen <strong>0%</strong>.</li>
+    <li><strong>Presión de agua:</strong> el <a href="modulos.html#illegal_well">Pozo ilegal</a> inyecta presión <strong>60</strong> en planta baja y pierde <strong>10 por cada piso</strong> que sube. Al llegar a 0, los cuartos quedan <strong>secos</strong>. Instala una <a href="modulos.html#water_pump">Bomba de agua</a> (con electricidad y 1 trabajador) para restaurar la presión a 60 hacia arriba y mantenerla al máximo hacia abajo.</li>
+    <li><strong>Excedente de agua:</strong> si acumulas más de <strong>80 de agua</strong> al final de la noche, una cuarta parte del exceso se pierde por fugas del bloque.</li>
+    <li><strong>Electricidad y sobrecarga:</strong> cada <a href="modulos.html#power_junction">Nodo eléctrico</a> distribuye hasta <strong>15 de electricidad</strong>. Si el consumo del sector supera esa capacidad, el nodo sobrecargado tiene un <strong>25% de probabilidad cada noche</strong> de incendiarse. Si falta electricidad global, los cortes apagan en este orden: <em>1) Producción → 2) Servicios → 3) Bombas → 4) Viviendas</em> (empezando por los pisos más altos).</li>
+  </ul>
+</section>
+
+<section class="guide-block" id="poblacion">
+  <h3>3. Población, comida, salud e incendios</h3>
+  <ul>
+    <li><strong>Vivienda y migrantes:</strong> los vecinos sin techo se alojan automáticamente cuando se abre un hueco. Cada <strong>4 días</strong> llega una oleada de <strong>4 + (2 × nivel de escalado)</strong> migrantes, pero solo si tienes comida mayor que 0, agua mayor que 0 y Condiciones de vida de al menos <strong>35</strong>.</li>
+    <li><strong>Comida y sed:</strong> cada habitante consume <strong>1 de comida al día</strong> (o 70% con <a href="leyes.html#law_soup_watered">Sopa aguada</a>). Un ciudadano muere al acumular <strong>3 días seguidos de sed</strong> o <strong>4 días seguidos de hambre</strong>. Si un sector queda aislado de la Cámara del consejo, la comida que produzca solo alimenta a ese sector y el sobrante diario se pierde.</li>
+    <li><strong>Enfermedad y clínicas:</strong> los trabajadores enfermos o heridos producen <strong>0%</strong> pero conservan su puesto hasta recuperarse (o hasta que los desasignes). Las malas condiciones de vida, el humo (+10%), la falta de comida (+8%) y la falta de agua o viviendas secas (+12%) disparan los contagios. Una <a href="modulos.html#clinic_unlicensed">Clínica sin licencia</a> (-8% contagio, +20% curación) o una <a href="modulos.html#clinic_proper">Clínica formal</a> (-15% contagio, +35% curación, +2 condiciones de vida) marcan la diferencia, siempre que tengan personal completo, agua y luz.</li>
+    <li><strong>Deserción por moral:</strong> si las Condiciones de vida caen por debajo de <strong>35</strong>, los vecinos sin techo (o cualquiera si la comida está en 0) tienen un 10% diario de abandonar la torre.</li>
+    <li><strong>Incendios:</strong> un cuarto en llamas pierde <strong>10 de integridad cada 4 ticks</strong> y cada <strong>12 ticks</strong> tiene un <strong>30% de probabilidad</strong> de incendiar cada cuarto vecino. Apagarlo cuesta <strong>4 de agua</strong>, dura <strong>6 ticks</strong> y necesita 1 trabajador sano libre con ruta.</li>
+  </ul>
+</section>
+
+<section class="guide-block" id="economia">
+  <h3>4. Economía, corrupción, crimen y pandillas</h3>
+  <ul>
+    <li><strong>Chatarra y mantenimiento:</strong> construir cuesta chatarra y cada noche el envejecimiento de la torre cobra chatarra proporcional al total de módulos (cada 5 módulos suma 1 base, escalando +10% cada 10 días). Si falta chatarra, 1 módulo pierde -5 de integridad por cada unidad faltante.</li>
+    <li><strong>Dinero negro y compra de emergencia:</strong> cada 10 empleados sanos y activos generan 5 de dinero negro al día, además de los puestos de fideos y talleres de plástico. Si te quedas sin chatarra, una vez al día puedes comprar <strong>10 de chatarra por 15 de dinero negro</strong> (sube +1 de Corrupción).</li>
+    <li><strong>Desvío por corrupción:</strong> por cada 20 puntos de Corrupción pierdes un 10% de tus ingresos diarios de chatarra y dinero negro. No se desvía la comida, la compra de emergencia de chatarra, el reembolso de demolición ni los restos de un colapso.</li>
+    <li><strong>Crimen por piso y toma de módulos:</strong> si un piso alcanza <strong>70 o más de crimen</strong> mientras tu Control está por debajo de <strong>40</strong>, las pandillas ocupan un módulo de producción o servicios de ese piso y te quitan el <strong>50% de su producción diaria</strong>.</li>
+    <li><strong>Cómo recuperar un módulo ocupado:</strong>
+      <ol>
+        <li><em>Vigilancia pasiva:</em> mantén el crimen de ese piso por debajo de <strong>30</strong> con un <a href="modulos.html#watch_post">Puesto de vigilancia</a> durante <strong>2 noches seguidas</strong>.</li>
+        <li><em>Soborno inmediato:</em> paga <strong>30 de dinero negro</strong>.</li>
+        <li><em>Redada interna:</em> requiere un Puesto de vigilancia operativo; libera el módulo al instante pero deja <strong>2 ciudadanos heridos</strong> durante 2 días.</li>
+      </ol>
+    </li>
+  </ul>
+</section>
+
+<section class="guide-block" id="ejes">
+  <h3>5. Los 4 ejes sociales y condiciones de derrota</h3>
+  <div class="cards-2">
+    <div class="option-box">
+      <strong>Cohesión y Control</strong><br>
+      Empiezan en 50 y 50. Si ambos caen por debajo de <strong>15</strong> durante 144 ticks seguidos (un día entero), o si el <strong>Control queda en 0 durante 3 días seguidos</strong>, estalla una <strong>Revuelta</strong>. Con Control en 0, además, toda tu producción cae a la mitad y sube el crimen en todos los pisos.
+    </div>
+    <div class="option-box alt">
+      <strong>Condiciones de vida y Corrupción</strong><br>
+      Si las Condiciones de vida llegan a <strong>0</strong> (o muere el último habitante), pierdes por <strong>Colapso epidémico</strong> (o hambre). Si la Corrupción llega a <strong>100%</strong>, pierdes de inmediato por <strong>Golpe en la sombra</strong>.
+    </div>
+  </div>
+  <div class="callout">
+    <strong>Las 4 derrotas inmediatas (por orden de prioridad):</strong><br>
+    1) <strong>Colapso estructural:</strong> un derrumbe en cadena destruye el 30% o más de tus módulos.<br>
+    2) <strong>Colapso epidémico / por hambre:</strong> Condiciones de vida en 0 o población en 0.<br>
+    3) <strong>Golpe en la sombra:</strong> Corrupción en 100%.<br>
+    4) <strong>Revuelta:</strong> Cohesión y Control bajo 15 durante un día entero, o Control en 0 durante 3 días seguidos.<br><br>
+    <strong>Atención con la Cámara del consejo:</strong> perderla no termina la partida al instante, pero bloquea el acceso a toda la reserva global de comida y pausa las votaciones hasta que la reconstruyas.
+  </div>
+</section>
+
+<section class="guide-block" id="modos">
+  <h3>6. Modos de juego y escenarios</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Modo / Escenario</th>
+          <th>Duración</th>
+          <th>Qué pone a prueba</th>
+          <th>Condición de victoria</th>
+        </tr>
+      </thead>
+      <tbody><tr><td><strong>Apagón (Escenario 1)</strong></td><td>15 min aprox.</td><td>Corte transversal, redes de agua y electricidad, escaleras y control del humo.</td><td>Sobrevivir 7 días con al menos 20 habitantes y 0 sectores aislados.</td></tr><tr><td><strong>Cielo pesado (Escenario 2)</strong></td><td>20 min aprox.</td><td>Estrés estructural, vigas de acero, voladizos y resistencia a tifones.</td><td>Construir hasta el piso 15 y resistir 1 Tifón sin colapso.</td></tr><tr><td><strong>Estado en la sombra (Escenario 3)</strong></td><td>30 min aprox.</td><td>Consejo Interno, leyes, corrupción y lucha contra pandillas.</td><td>Mantener la Corrupción por debajo de 40% durante 12 días bajo extorsión.</td></tr><tr><td><strong>Modo Infinito</strong></td><td>Sin límite</td><td>El juego principal: todas las mecánicas activas y escalado progresivo cada 10 días.</td><td>Sobrevivir tantos días como logres mantener el bloque en pie.</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+  </main>
+  <footer class="site">
+    <div class="wrap footer-row">
+      <span>Kowloon Vertical — Guía del jugador sincronizada con las reglas del juego.</span>
+      <span class="footer-links">
+        <a href="gdd.html">Documento de diseño completo (GDD)</a>
+        <a href="baseline.html">Referencia de simulación</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

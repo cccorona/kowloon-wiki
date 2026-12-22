@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crisis — Kowloon Vertical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap brand-row">
+      <div>
+        <p class="eyebrow">Guía del Consejo Interno</p>
+        <h1><a href="index.html">Kowloon Vertical</a></h1>
+      </div>
+      <p class="tagline">Manual ilustrado de supervivencia, construcción vertical y gobierno del bloque</p>
+    </div>
+  </header>
+  <nav class="site" aria-label="Navegación principal">
+    <div class="wrap nav-list"><a href="index.html">Inicio</a><a href="guia.html">Cómo jugar</a><a href="modulos.html">Módulos</a><a href="leyes.html">Leyes</a><a href="zonas.html">Zonas y clima</a><a href="crisis.html" class="active">Crisis</a></div>
+  </nav>
+  <main class="wrap">
+
+<h2>Crisis y emergencias del bloque</h2>
+<p class="lead">Cada <strong>7 días</strong> al principio (reduciéndose 1 día por cada nivel de escalado cada 10 días sobrevividos, hasta un mínimo de cada <strong>3 días</strong>) golpea una crisis al amanecer. Nunca se repite la misma crisis dos veces seguidas.</p>
+
+<div class="callout">
+  <strong>Regla de decisión obligatoria:</strong> mientras una crisis está abierta, el reloj del día se detiene por completo. Si no tienes recursos suficientes para pagar la <strong>Opción A</strong>, quedará bloqueada y tendrás que aceptar la <strong>Opción B</strong>.
+</div>
+
+<article class="crisis-card" id="crisis-typhoon">
+  <div class="crisis-head">
+    <h3>Tifón</h3>
+    <span class="badge warn">Automática</span>
+  </div>
+  <p>Tormenta severa que activa el clima de Tifón por 1 día y golpea de arriba hacia abajo a cada módulo expuesto (pisos 14 a 29 o bordes laterales columnas 0 y 15).</p>
+  <div class="callout"><strong>Resolución:</strong> Cada módulo expuesto pierde 30 + (5 × nivel de escalado) de integridad una sola vez. Si tiene una Viga de acero operativa a un lado o justo encima antes del golpe, el daño baja a 15 + (5 × nivel de escalado). Si algún módulo llega a 0 de integridad, dispara colapso en cadena al instante.</div>
+</article>
+
+<article class="crisis-card" id="crisis-water_main_burst">
+  <div class="crisis-head">
+    <h3>Toma de agua rota</h3>
+    <span class="badge">Decisión obligatoria</span>
+  </div>
+  <p>Una tubería principal revienta y amenaza la reserva hídrica del bloque.</p>
+  <div class="options-grid">
+  <div class="option-box">
+    <strong>Opción A</strong><br>Reparar: pagas 15 de chatarra y evitas toda penalización.
+  </div>
+  <div class="option-box alt">
+    <strong>Opción B</strong><br>Dejar drenar: pierdes 30 de agua (mínimo 0). Si te quedas en 0 de agua o con viviendas secas, sube +12% el riesgo de enfermedad esa noche.
+  </div>
+</div>
+</article>
+
+<article class="crisis-card" id="crisis-police_raid">
+  <div class="crisis-head">
+    <h3>Redada policial</h3>
+    <span class="badge">Decisión obligatoria</span>
+  </div>
+  <p>Fuerzas externas intentan irrumpir en los accesos del bloque.</p>
+  <div class="options-grid">
+  <div class="option-box">
+    <strong>Opción A</strong><br>Sobornar: pagas 25 de dinero negro y la Corrupción sube +5.
+  </div>
+  <div class="option-box alt">
+    <strong>Opción B</strong><br>Barricadas: pierdes -10 de Control, -5 de Cohesión y 2 ciudadanos sanos quedan heridos durante 2 días.
+  </div>
+</div>
+</article>
+
+<article class="crisis-card" id="crisis-triad_extortion">
+  <div class="crisis-head">
+    <h3>Extorsión de la tríada</h3>
+    <span class="badge">Decisión obligatoria</span>
+  </div>
+  <p>La tríada exige su cuota sobre el bloque bajo amenaza de desatar violencia en los pisos bajos.</p>
+  <div class="options-grid">
+  <div class="option-box">
+    <strong>Opción A</strong><br>Pagar tributo: entregas 30 de dinero negro y la Corrupción sube +5.
+  </div>
+  <div class="option-box alt">
+    <strong>Opción B</strong><br>Rechazar: suma +20 de crimen en los 2 pisos ocupados más bajos y resta -10 de Control.
+  </div>
+</div>
+</article>
+
+
+  </main>
+  <footer class="site">
+    <div class="wrap footer-row">
+      <span>Kowloon Vertical — Guía del jugador sincronizada con las reglas del juego.</span>
+      <span class="footer-links">
+        <a href="gdd.html">Documento de diseño completo (GDD)</a>
+        <a href="baseline.html">Referencia de simulación</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leyes y Consejo — Kowloon Vertical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap brand-row">
+      <div>
+        <p class="eyebrow">Guía del Consejo Interno</p>
+        <h1><a href="index.html">Kowloon Vertical</a></h1>
+      </div>
+      <p class="tagline">Manual ilustrado de supervivencia, construcción vertical y gobierno del bloque</p>
+    </div>
+  </header>
+  <nav class="site" aria-label="Navegación principal">
+    <div class="wrap nav-list"><a href="index.html">Inicio</a><a href="guia.html">Cómo jugar</a><a href="modulos.html">Módulos</a><a href="leyes.html" class="active">Leyes</a><a href="zonas.html">Zonas y clima</a><a href="crisis.html">Crisis</a></div>
+  </nav>
+  <main class="wrap">
+
+<h2>Leyes y Consejo Interno</h2>
+<p class="lead">Mientras la <a href="modulos.html#council_chamber">Cámara del consejo</a> esté operativa, el Consejo se reúne cada <strong>3 días</strong> para proponerte una ley del bloque.</p>
+
+<section class="card">
+  <h3>Reglas del Consejo</h3>
+  <ul>
+    <li><strong>Límite simultáneo:</strong> puedes mantener hasta <strong>5 leyes activas</strong> al mismo tiempo.</li>
+    <li><strong>Exclusión mutua por categoría:</strong> aprobar una ley reemplaza de inmediato los efectos pasivos de cualquier ley anterior de esa misma categoría. Los edificios que ya habías construido siguen funcionando, pero no podrás levantar nuevos si dejan de estar permitidos.</li>
+    <li><strong>Desgaste por leyes impopulares:</strong> tener <strong>3 o más leyes impopulares</strong> activas a la vez resta <strong>-2 de Cohesión cada noche</strong>.</li>
+    <li><strong>Tus tres opciones en cada sesión:</strong>
+      <ul>
+        <li><em>Aprobar ley:</em> aplica su efecto inmediato y entra en vigor.</li>
+        <li><em>Rechazar propuesta:</em> resta -5 de Control y suma +3 de Cohesión. Si rechazas <strong>2 veces seguidas</strong>, estalla la <strong>Ley de la Calle</strong> (+15 de crimen en los 2 pisos ocupados más bajos).</li>
+        <li><em>Forzar decreto:</em> impone la ley sumando +10 de Control, -15 de Cohesión y +10 de Corrupción encima de su coste normal.</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<div class="jump-bar"><a href="#leyes-vivienda">Vivienda</a><a href="#leyes-salud">Salud</a><a href="#leyes-orden">Orden</a><a href="#leyes-trabajo">Trabajo</a><a href="#leyes-comida">Comida</a><a href="#leyes-gobierno">Gobierno</a></div>
+<section class="cat-section" id="leyes-vivienda">
+  <h2>Vivienda</h2>
+  <p class="cat-intro">Decide si el bloque se hacina en jaulas baratas o protege los derechos de quienes alquilan.</p>
+  <div class="cards-2"><article class="law-card" id="law_cage_legal">
+  <div class="law-head">
+    <h3>Jaulas legales</h3>
+    <div><span class="badge warn">Ley impopular</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Desbloquea el módulo Jaula. Resta -10 de Cohesión.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Resta -1 de Condiciones de vida al día por cada 2 Jaulas construidas.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>Reemplaza a Derechos de inquilinos. Útil si te desborda la población sin techo, pero castiga la salud y la moral.</dd>
+  </dl>
+  <p><strong>Desbloquea módulo:</strong> <a href="modulos.html#cage_home">Jaula</a></p>
+</article>
+
+<article class="law-card" id="law_tenant_rights">
+  <div class="law-head">
+    <h3>Derechos de inquilinos</h3>
+    <div><span class="badge good">Aceptada</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Bloquea la construcción de nuevas Jaulas. Suma +10 de Cohesión.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Reduce en -2 de chatarra el coste de cada Piso estándar.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>Reemplaza a Jaulas legales. Las jaulas ya existentes siguen funcionando, pero no podrás levantar más.</dd>
+  </dl>
+  
+</article>
+</div>
+</section>
+
+<section class="cat-section" id="leyes-salud">
+  <h2>Salud</h2>
+  <p class="cat-intro">Elige entre medicina clandestina sin cuota diaria o clínicas formales con medicinas de contrabando.</p>
+  <div class="cards-2"><article class="law-card" id="law_black_dentists">
+  <div class="law-head">
+    <h3>Dentistas clandestinos</h3>
+    <div><span class="badge good">Aceptada</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Desbloquea la Clínica sin licencia. Resta -5 de Condiciones de vida.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Permite tratar enfermos con coste diario 0 en dinero negro.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>La opción médica más rápida y barata para frenar contagios al inicio.</dd>
+  </dl>
+  <p><strong>Desbloquea módulo:</strong> <a href="modulos.html#clinic_unlicensed">Clínica sin licencia</a></p>
+</article>
+
+<article class="law-card" id="law_smuggled_meds">
+  <div class="law-head">
+    <h3>Medicinas de contrabando</h3>
+    <div><span class="badge good">Aceptada</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Desbloquea la Clínica formal. Cuesta -20 de dinero negro.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Suma +2 diarios a las Condiciones de vida globales.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>Esencial para partidas largas: combina curación alta con mejora constante de condiciones de vida.</dd>
+  </dl>
+  <p><strong>Desbloquea módulo:</strong> <a href="modulos.html#clinic_proper">Clínica formal</a></p>
+</article>
+</div>
+</section>
+
+<section class="cat-section" id="leyes-orden">
+  <h2>Orden</h2>
+  <p class="cat-intro">Escoge entre autodefensa vecinal o comprar el orden directamente a la tríada.</p>
+  <div class="cards-2"><article class="law-card" id="law_neighbor_watch">
+  <div class="law-head">
+    <h3>Vigilancia vecinal</h3>
+    <div><span class="badge good">Aceptada</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Desbloquea el Puesto de vigilancia. Suma +5 de Cohesión.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Sin penalizaciones diarias.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>La vía limpia para bajar crimen y corrupción y habilitar redadas contra pandillas.</dd>
+  </dl>
+  <p><strong>Desbloquea módulo:</strong> <a href="modulos.html#watch_post">Puesto de vigilancia</a></p>
+</article>
+
+<article class="law-card" id="law_triad_pact">
+  <div class="law-head">
+    <h3>Pacto con la tríada</h3>
+    <div><span class="badge warn">Ley impopular</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Desbloquea la Guarida de la tríada. Entrega +40 de dinero negro (exento de desvío), +15 de Control y +10 de Corrupción.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Resta -2 de Cohesión y suma +2 de Corrupción cada noche.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>Inyección rápida de dinero y control con una factura política que empuja hacia el Golpe en la sombra.</dd>
+  </dl>
+  <p><strong>Desbloquea módulo:</strong> <a href="modulos.html#triad_den">Guarida de la tríada</a></p>
+</article>
+</div>
+</section>
+
+<section class="cat-section" id="leyes-trabajo">
+  <h2>Trabajo</h2>
+  <p class="cat-intro">Ajusta la dureza de las jornadas laborales entre producción máxima, mano de obra auxiliar o turnos justos.</p>
+  <div class="cards-2"><article class="law-card" id="law_24h_shifts">
+  <div class="law-head">
+    <h3>Turnos de 24 horas</h3>
+    <div><span class="badge warn">Ley impopular</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Sin coste inmediato.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>+40% de producción en talleres. Resta -3 de Condiciones de vida y -2 de Cohesión cada noche.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>Dispara la generación de chatarra y dinero negro, pero desgasta rápido la moral y la salud del bloque.</dd>
+  </dl>
+  
+</article>
+
+<article class="law-card" id="law_child_ducts">
+  <div class="law-head">
+    <h3>Ductos infantiles</h3>
+    <div><span class="badge warn">Ley impopular</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Resta -15 de Cohesión. Habilita 4 trabajadores auxiliares que cubren vacantes en Bombas de agua y Clasificación de chatarra sin consumir comida ni enfermar.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Cada noche hay 5% de probabilidad de accidente por módulo con auxiliares: resta -5 de Cohesión y deja ese módulo inoperativo todo el día siguiente.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>Alivia la falta de mano de obra básica a costa de cohesión y parones inesperados.</dd>
+  </dl>
+  
+</article>
+
+<article class="law-card" id="law_fair_shifts">
+  <div class="law-head">
+    <h3>Turnos justos</h3>
+    <div><span class="badge good">Aceptada</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Suma +10 de Cohesión y +5 de Condiciones de vida.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Mantiene la producción base estándar al 100% sin desgaste extra.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>Buena forma de estabilizar la torre después de usar leyes duras.</dd>
+  </dl>
+  
+</article>
+</div>
+</section>
+
+<section class="cat-section" id="leyes-comida">
+  <h2>Comida</h2>
+  <p class="cat-intro">Regula cómo se raciona y en qué orden se reparte la comida cuando aprieta la escasez.</p>
+  <div class="cards-2"><article class="law-card" id="law_soup_watered">
+  <div class="law-head">
+    <h3>Sopa aguada</h3>
+    <div><span class="badge warn">Ley impopular</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Sin coste inmediato.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Reduce el consumo diario de comida al 70% de la población (redondeado hacia arriba). Resta -2 de Condiciones de vida y -1 de Cohesión cada noche.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>Salva partidas con déficit de comida, pero vigila la caída de Condiciones de vida y los sin techo.</dd>
+  </dl>
+  
+</article>
+
+<article class="law-card" id="law_ration_cards">
+  <div class="law-head">
+    <h3>Tarjetas de racionamiento</h3>
+    <div><span class="badge warn">Ley impopular</span> <span class="badge">Duración: Indefinida</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Suma +5 de Control.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Invierte el reparto de comida a Orden Superior: alimenta primero a los pisos altos en lugar de la planta baja.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>Útil cuando tus mejores viviendas y servicios están arriba y hay escasez.</dd>
+  </dl>
+  
+</article>
+</div>
+</section>
+
+<section class="cat-section" id="leyes-gobierno">
+  <h2>Gobierno</h2>
+  <p class="cat-intro">Medidas temporales para limpiar la corrupción del bloque.</p>
+  <div class="cards-2"><article class="law-card" id="law_anti_corruption_audit">
+  <div class="law-head">
+    <h3>Auditoría anticorrupción</h3>
+    <div><span class="badge good">Aceptada</span> <span class="badge">Duración: 5 días (expira sola)</span></div>
+  </div>
+  <dl class="detail-list">
+    <dt>Efecto inmediato al aprobarla</dt>
+    <dd>Cuesta -30 de dinero negro.</dd>
+    <dt>Efecto pasivo cada noche</dt>
+    <dd>Reduce -5 de Corrupción cada noche durante 5 días y luego se retira automáticamente.</dd>
+    <dt>Cómo te afecta en partida</dt>
+    <dd>Herramienta directa para frenar el desvío económico y alejar el Golpe en la sombra.</dd>
+  </dl>
+  
+</article>
+</div>
+</section>
+
+
+  </main>
+  <footer class="site">
+    <div class="wrap footer-row">
+      <span>Kowloon Vertical — Guía del jugador sincronizada con las reglas del juego.</span>
+      <span class="footer-links">
+        <a href="gdd.html">Documento de diseño completo (GDD)</a>
+        <a href="baseline.html">Referencia de simulación</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

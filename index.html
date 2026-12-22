@@ -3,28 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kowloon Vertical — Wiki</title>
+  <title>Kowloon Vertical — Guía del jugador</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site">
-    <h1>Kowloon Vertical</h1>
-    <p>Wiki estática. Corte a tinta y acuarela, concreto manchado, óxido, cables y luz de tungsteno.</p>
+    <div class="wrap brand-row">
+      <div>
+        <p class="eyebrow">Guía del Consejo Interno</p>
+        <h1><a href="index.html">Kowloon Vertical</a></h1>
+      </div>
+      <p class="tagline">Manual ilustrado de supervivencia, construcción vertical y gobierno del bloque</p>
+    </div>
   </header>
-  <nav class="site"><a href="index.html">Inicio</a><a href="catalog.html">Catálogo</a><a href="zones.html">Zonas</a><a href="baseline.html">Baseline</a><a href="gdd.html">GDD</a></nav>
-  <main>
+  <nav class="site" aria-label="Navegación principal">
+    <div class="wrap nav-list"><a href="index.html" class="active">Inicio</a><a href="guia.html">Cómo jugar</a><a href="modulos.html">Módulos</a><a href="leyes.html">Leyes</a><a href="zonas.html">Zonas y clima</a><a href="crisis.html">Crisis</a></div>
+  </nav>
+  <main class="wrap">
 
-    <section class="card">
-      <h2>Archivo del bloque</h2>
-      <p>Esta wiki se genera desde el catálogo real, el baseline del bot y el GDD. Hash de balance: <code>eb12d3fe</code>.</p>
-      <p>Hay 23 módulos. El GDD público es una vista generada; la fuente de verdad sigue en el repositorio del juego.</p>
-    </section>
-    <section class="card">
-      <h2>Constantes de balance</h2>
-      <p>El build lee <code>balance_config.json</code> (129 constantes).</p>
-    </section>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Supervivencia vertical en corte transversal</p>
+    <h2>Mantén en pie la ciudad amurallada</h2>
+    <p class="lead">En <strong>Kowloon Vertical</strong> no puedes expandirte hacia los lados. En un terreno cerrado de <strong>16 celdas de ancho por 30 pisos de altura</strong>, lideras el Consejo Interno del Bloque: apila viviendas y talleres hacia el cielo, lleva agua y electricidad a cada piso y sobrevive a la corrupción, las pandillas y los tifones.</p>
+    <div class="cta-row">
+      <a class="btn" href="guia.html">Aprender cómo jugar</a>
+      <a class="btn secondary" href="modulos.html">Ver los 23 módulos</a>
+      <a class="btn secondary" href="leyes.html">Explorar leyes</a>
+    </div>
+  </div>
+  <figure class="hero-art">
+    <img src="img/style_master.png" alt="Corte transversal ilustrado de un cuarto de Kowloon Vertical">
+    <figcaption>Corte transversal de vivienda en el bloque: concreto húmedo, tuberías oxidadas, cables y luz cálida de tungsteno.</figcaption>
+  </figure>
+</section>
+
+<section class="card">
+  <h2>Qué tienes en el Día 1 y qué vigilar primero</h2>
+  <p>Empiezas en <strong>Modo Infinito</strong> con <strong>12 ciudadanos sanos</strong> repartidos en 3 Pisos estándar, una base mínima en planta baja (Toma robada, Pozo ilegal, Escalera, Cámara del consejo y Puesto de fideos) y reservas iniciales de <strong>80 de chatarra</strong>, <strong>60 de dinero negro</strong>, <strong>30 de comida</strong> y <strong>20 de agua</strong>.</p>
+  <div class="cards-3">
+    <div class="callout">
+      <strong>1. Asigna trabajadores de inmediato</strong><br>
+      Tus 12 vecinos empiezan sin trabajo. Asigna personal al Pozo ilegal, la Toma robada, el Puesto de fideos y la Cámara del consejo antes de quitar la pausa.
+    </div>
+    <div class="callout">
+      <strong>2. No dejes caer la comida ni el agua</strong><br>
+      Un ciudadano muere tras <strong>3 días de sed</strong> o <strong>4 días de hambre</strong>. Si cae la Cámara del consejo, la reserva de comida queda bloqueada hasta reconstruirla.
+    </div>
+    <div class="callout">
+      <strong>3. Sube con cabeza</strong><br>
+      Al subir de altura perderás presión de agua (necesitarás Bombas de agua), cargarás peso sobre los pisos bajos y quedarás expuesto a Tifones en bordes y Azoteas.
+    </div>
+  </div>
+</section>
+
+<h2>Explora la guía</h2>
+<div class="cards-3">
+  <a class="quick-link" href="guia.html">
+    <h3>Cómo jugar</h3>
+    <p>Física estructural, voladizos, redes de agua y luz, salud, incendios, crimen, pandillas y condiciones de derrota.</p>
+  </a>
+  <a class="quick-link" href="modulos.html">
+    <h3>Catálogo de módulos</h3>
+    <p>Los 23 cuartos ilustrados: para qué sirve cada uno, dónde puede construirse, cuánto pesa, qué produce y qué auras genera.</p>
+  </a>
+  <a class="quick-link" href="leyes.html">
+    <h3>Leyes y Consejo</h3>
+    <p>Las 12 leyes en 6 categorías, sus efectos inmediatos y diarios, reglas de impopularidad y votaciones cada 3 días.</p>
+  </a>
+  <a class="quick-link" href="zonas.html">
+    <h3>Zonas y clima</h3>
+    <p>Diferencias entre El Pozo, El Laberinto y Las Azoteas, y cómo afectan la llovizna, la lluvia fuerte y los tifones.</p>
+  </a>
+  <a class="quick-link" href="crisis.html">
+    <h3>Crisis y emergencias</h3>
+    <p>Cómo funcionan el Tifón, la Toma de agua rota, la Redada policial y la Extorsión de la tríada, con todas sus opciones.</p>
+  </a>
+  <a class="quick-link" href="guia.html#modos">
+    <h3>Modos y escenarios</h3>
+    <p>Objetivos y duración estimada de los 3 escenarios temáticos y el Modo Infinito.</p>
+  </a>
+</div>
 
   </main>
-  <footer class="site">Datos del catálogo, baseline y GDD v1.12. Sprites sin recolorear.</footer>
+  <footer class="site">
+    <div class="wrap footer-row">
+      <span>Kowloon Vertical — Guía del jugador sincronizada con las reglas del juego.</span>
+      <span class="footer-links">
+        <a href="gdd.html">Documento de diseño completo (GDD)</a>
+        <a href="baseline.html">Referencia de simulación</a>
+      </span>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Módulos — Kowloon Vertical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap brand-row">
+      <div>
+        <p class="eyebrow">Guía del Consejo Interno</p>
+        <h1><a href="index.html">Kowloon Vertical</a></h1>
+      </div>
+      <p class="tagline">Manual ilustrado de supervivencia, construcción vertical y gobierno del bloque</p>
+    </div>
+  </header>
+  <nav class="site" aria-label="Navegación principal">
+    <div class="wrap nav-list"><a href="index.html">Inicio</a><a href="guia.html">Cómo jugar</a><a href="modulos.html" class="active">Módulos</a><a href="leyes.html">Leyes</a><a href="zonas.html">Zonas y clima</a><a href="crisis.html">Crisis</a></div>
+  </nav>
+  <main class="wrap">
+
+<h2>Catálogo de módulos</h2>
+<p class="lead">Los <strong>23 cuartos y estructuras</strong> de Kowloon Vertical. Todos los números salen directamente del juego y cada sprite se muestra sin recolorear.</p>
+<div class="jump-bar"><a href="#cat-infra">Infraestructura y conectividad (6)</a><a href="#cat-housing">Viviendas (3)</a><a href="#cat-production">Producción y recursos (8)</a><a href="#cat-service">Servicios, orden y gobierno (6)</a></div>
+<section class="cat-section" id="cat-infra">
+  <h2>Infraestructura y conectividad</h2>
+  <p class="cat-intro">Estructura del bloque, circulación peatonal, refuerzos contra tifones y distribución de agua y electricidad.</p>
+  <div class="module-grid">
+<article class="module" id="corridor">
+  <div class="sprite-frame">
+    <img src="sprites/corridor.png" alt="Corte transversal de Pasillo">
+  </div>
+  <div class="module-head">
+    <h3>Pasillo</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Conecta horizontalmente las redes peatonal, de agua y de electricidad dentro de un mismo piso.</p>
+  <div class="stat-row"><span class="pill"><strong>2</strong> chatarra</span><span class="pill">Ancho: <strong>1 celda</strong></span><span class="pill">Obra: <strong>4</strong> ticks</span><span class="pill">Peso <strong>1</strong> / Carga <strong>12</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Permite que los trabajadores crucen de una columna a otra sin aislar sectores y soporta peso moderado para pisos superiores.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Úsalo como columna vertebral en cada planta para mantener recorridos cortos (hasta 18 celdas para 100% de eficiencia).</dd>
+  </dl>
+</article>
+
+<article class="module" id="stairs">
+  <div class="sprite-frame">
+    <img src="sprites/stairs.png" alt="Corte transversal de Escalera">
+  </div>
+  <div class="module-head">
+    <h3>Escalera</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Conecta verticalmente las redes peatonal, de agua y de electricidad entre pisos.</p>
+  <div class="stat-row"><span class="pill"><strong>4</strong> chatarra</span><span class="pill">Ancho: <strong>1 celda</strong></span><span class="pill">Obra: <strong>6</strong> ticks</span><span class="pill">Peso <strong>2</strong> / Carga <strong>14</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Es indispensable para subir hacia El Laberinto y Las Azoteas. Si se rompe una escalera única, los pisos superiores quedan aislados.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Construye más de una columna de escaleras conforme sube la torre para no depender de un solo cuello de botella.</dd>
+  </dl>
+</article>
+
+<article class="module" id="suspension_bridge">
+  <div class="sprite-frame">
+    <img src="sprites/suspension_bridge.png" alt="Corte transversal de Puente colgante">
+  </div>
+  <div class="module-head">
+    <h3>Puente colgante</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Tiende un paso peatonal de 2 celdas sobre el vacío entre dos estructuras laterales.</p>
+  <div class="stat-row"><span class="pill"><strong>6</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>8</strong> ticks</span><span class="pill">Peso <strong>1</strong> / Carga <strong>0</strong></span><span class="pill">Construir encima: <strong>No</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Une alas separadas de la torre sin requerir piso debajo, pero no permite construir encima. Si cae cualquiera de sus dos anclajes laterales, el puente colapsa en ese mismo tick.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Colócalo únicamente entre dos módulos firmes y revisa que sus anclajes no estén sobrecargados.</dd>
+  </dl>
+</article>
+
+<article class="module" id="steel_beam">
+  <div class="sprite-frame">
+    <img src="sprites/steel_beam.png" alt="Corte transversal de Viga de acero">
+  </div>
+  <div class="module-head">
+    <h3>Viga de acero</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Refuerzo estructural puro de altísima resistencia (capacidad 25) y escudo contra tifones.</p>
+  <div class="stat-row"><span class="pill"><strong>8</strong> chatarra</span><span class="pill">Ancho: <strong>1 celda</strong></span><span class="pill">Obra: <strong>6</strong> ticks</span><span class="pill">Peso <strong>1</strong> / Carga <strong>25</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>No es transitable por peatones, así que no sustituye a un pasillo. Reduce a la mitad el daño base de Tifón en los módulos adyacentes a los lados o justo debajo.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Úsalo debajo de columnas pesadas y junto a módulos expuestos en bordes laterales o en Las Azoteas.</dd>
+  </dl>
+</article>
+
+<article class="module" id="water_pump">
+  <div class="sprite-frame">
+    <img src="sprites/water_pump.png" alt="Corte transversal de Bomba de agua">
+  </div>
+  <div class="module-head">
+    <h3>Bomba de agua</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Restaura la presión de agua a 60 hacia arriba (-10 por piso) y mantiene presión 60 hacia abajo.</p>
+  <div class="stat-row"><span class="pill"><strong>10</strong> chatarra</span><span class="pill">Ancho: <strong>1 celda</strong></span><span class="pill">Obra: <strong>8</strong> ticks</span><span class="pill">Peso <strong>3</strong> / Carga <strong>10</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>1</strong></span><span class="pill">Electricidad: <strong>2</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Sin bombas, la presión del Pozo ilegal cae a cero al subir 6 pisos y los cuartos altos quedan secos (mayor riesgo de enfermedad y sin servicio). Requiere 1 trabajador y electricidad.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd><strong>Ruido:</strong> Marca ambiental emitida a módulos vecinos por maquinaria, bombas y talleres.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Instala una bomba cada 5 pisos de altura para que viviendas, puestos de comida y clínicas nunca pierdan presión.</dd>
+  </dl>
+</article>
+
+<article class="module" id="power_junction">
+  <div class="sprite-frame">
+    <img src="sprites/power_junction.png" alt="Corte transversal de Nodo eléctrico">
+  </div>
+  <div class="module-head">
+    <h3>Nodo eléctrico</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Distribuye hasta 15 unidades de electricidad en su sector de la red eléctrica.</p>
+  <div class="stat-row"><span class="pill"><strong>8</strong> chatarra</span><span class="pill">Ancho: <strong>1 celda</strong></span><span class="pill">Obra: <strong>6</strong> ticks</span><span class="pill">Peso <strong>2</strong> / Carga <strong>10</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Si la demanda del sector supera 15 por nodo, el exceso genera cada noche un 25% de probabilidad de incendio en el nodo sobrecargado.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Agrega un nuevo Nodo eléctrico antes de conectar talleres o clínicas de alto consumo.</dd>
+  </dl>
+</article>
+
+  </div>
+</section>
+
+<section class="cat-section" id="cat-housing">
+  <h2>Viviendas</h2>
+  <p class="cat-intro">Cuartos donde viven tus ciudadanos. El tipo de vivienda y la altura donde la construyas marcan sus condiciones de vida y riesgo de enfermedad.</p>
+  <div class="module-grid">
+<article class="module" id="standard_flat">
+  <div class="sprite-frame">
+    <img src="sprites/standard_flat.png" alt="Corte transversal de Piso estándar">
+  </div>
+  <div class="module-head">
+    <h3>Piso estándar</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Vivienda estándar para 4 ciudadanos.</p>
+  <div class="stat-row"><span class="pill"><strong>12</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>12</strong> ticks</span><span class="pill">Peso <strong>4</strong> / Carga <strong>12</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Aloja <strong>4</strong> vecinos</span><span class="pill">Electricidad: <strong>1</strong></span><span class="pill">Agua: <strong>2</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Ofrece condiciones de vida base (50) sin penalización propia. Si apruebas Derechos de inquilinos, cuesta 2 de chatarra menos. En El Pozo sufre -10 de condiciones de vida.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Empieza a trasladar nuevas viviendas a El Laberinto (piso 4 en adelante) para evitar la penalización de humedad del Pozo.</dd>
+  </dl>
+</article>
+
+<article class="module" id="cage_home">
+  <div class="sprite-frame">
+    <img src="sprites/cage_home.png" alt="Corte transversal de Jaula">
+  </div>
+  <div class="module-head">
+    <h3>Jaula</h3>
+    <a class="badge warn" href="leyes.html#law_cage_legal">Requiere ley: Jaulas legales</a>
+  </div>
+  <p>Vivienda compacta de 1 celda que aloja hasta 6 ciudadanos a bajo coste.</p>
+  <div class="stat-row"><span class="pill"><strong>6</strong> chatarra</span><span class="pill">Ancho: <strong>1 celda</strong></span><span class="pill">Obra: <strong>6</strong> ticks</span><span class="pill">Peso <strong>3</strong> / Carga <strong>10</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Aloja <strong>6</strong> vecinos</span><span class="pill">Agua: <strong>1</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Ahorra espacio y chatarra, pero resta -15 a las condiciones de vida de quienes viven ahí y, con la ley Jaulas legales activa, resta -1 de condiciones de vida globales por cada 2 jaulas.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Úsala solo como alivio temporal ante oleadas de migrantes y evita combinarla con humo o falta de agua.</dd>
+  </dl>
+</article>
+
+<article class="module" id="rooftop_shack">
+  <div class="sprite-frame">
+    <img src="sprites/rooftop_shack.png" alt="Corte transversal de Choza de azotea">
+  </div>
+  <div class="module-head">
+    <h3>Choza de azotea</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Vivienda ligera de 2 celdas para 4 ciudadanos, diseñada para pisos altos.</p>
+  <div class="stat-row"><span class="pill"><strong>10</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>10</strong> ticks</span><span class="pill">Peso <strong>2</strong> / Carga <strong>4</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Aloja <strong>4</strong> vecinos</span><span class="pill">Electricidad: <strong>1</strong></span><span class="pill">Agua: <strong>1</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Si la construyes en Las Azoteas (piso 14 o superior), gana +10 a las condiciones de vida locales. Soporta muy poca carga encima (capacidad 4).</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Colócala en los últimos pisos y protege los bordes con Vigas de acero antes de que golpee un Tifón.</dd>
+  </dl>
+</article>
+
+  </div>
+</section>
+
+<section class="cat-section" id="cat-production">
+  <h2>Producción y recursos</h2>
+  <p class="cat-intro">Espacios operados por trabajadores para obtener agua, electricidad, comida, chatarra y dinero negro.</p>
+  <div class="module-grid">
+<article class="module" id="illegal_well">
+  <div class="sprite-frame">
+    <img src="sprites/illegal_well.png" alt="Corte transversal de Pozo ilegal">
+  </div>
+  <div class="module-head">
+    <h3>Pozo ilegal</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Fuente principal de agua en planta baja: produce 12 de agua al día e inyecta presión inicial de 60.</p>
+  <div class="stat-row"><span class="pill"><strong>15</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>16</strong> ticks</span><span class="pill">Peso <strong>5</strong> / Carga <strong>18</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>2</strong></span><span class="pill">Electricidad: <strong>2</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Solo puede colocarse en el piso 0. Sus 2 trabajadores necesitan electricidad; sin ella o sin personal, la red de agua se detiene.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Solo en planta baja (piso 0).</dd>
+    <dt>Producción diaria</dt>
+    <dd>+12 Agua/día</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd><strong>Humedad:</strong> Marca ambiental emitida a cuartos vecinos desde el pozo en planta baja.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Protege la planta baja de incendios y colapsos: perder el pozo deja al bloque a 3 días de morir de sed.</dd>
+  </dl>
+</article>
+
+<article class="module" id="rain_catcher">
+  <div class="sprite-frame">
+    <img src="sprites/rain_catcher.png" alt="Corte transversal de Recolector de lluvia">
+  </div>
+  <div class="module-head">
+    <h3>Recolector de lluvia</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Recolector pasivo en techo libre que produce 6 de agua en llovizna y 18 en Lluvia fuerte o Tifón.</p>
+  <div class="stat-row"><span class="pill"><strong>10</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>10</strong> ticks</span><span class="pill">Peso <strong>2</strong> / Carga <strong>0</strong></span><span class="pill">Construir encima: <strong>No</strong></span><span class="pill">Trabajadores: <strong>1</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>No consume electricidad ni agua y apenas pesa (2), pero no permite construir nada encima.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Solo en techo libre: no permite nada construido encima.</dd>
+    <dt>Producción diaria</dt>
+    <dd>+6 Agua/día</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Ideal como respaldo de agua en techos abiertos sin cargar la red eléctrica.</dd>
+  </dl>
+</article>
+
+<article class="module" id="stolen_tap">
+  <div class="sprite-frame">
+    <img src="sprites/stolen_tap.png" alt="Corte transversal de Toma robada">
+  </div>
+  <div class="module-head">
+    <h3>Toma robada</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Enganche eléctrico ilegal en el borde lateral del bloque: genera 15 de electricidad a cambio de 5 de dinero negro al día.</p>
+  <div class="stat-row"><span class="pill"><strong>12</strong> chatarra</span><span class="pill">Ancho: <strong>1 celda</strong></span><span class="pill">Obra: <strong>10</strong> ticks</span><span class="pill">Peso <strong>3</strong> / Carga <strong>12</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>1</strong></span><span class="pill">Cuota: <strong>5</strong> dinero negro/día</span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>No emite humo ni ruido, pero al ir pegada al borde (columna 0 o 15) queda expuesta al daño completo de los Tifones.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Solo en los bordes laterales del bloque (columna izquierda o derecha).</dd>
+    <dt>Producción diaria</dt>
+    <dd>+15 Electricidad/día</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Protégela con una Viga de acero adyacente para que un Tifón no te deje a oscuras.</dd>
+  </dl>
+</article>
+
+<article class="module" id="diesel_gen">
+  <div class="sprite-frame">
+    <img src="sprites/diesel_gen.png" alt="Corte transversal de Generador diésel">
+  </div>
+  <div class="module-head">
+    <h3>Generador diésel</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Generador pesado de gran potencia: produce 25 de electricidad por 8 de dinero negro al día.</p>
+  <div class="stat-row"><span class="pill"><strong>18</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>16</strong> ticks</span><span class="pill">Peso <strong>6</strong> / Carga <strong>14</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>2</strong></span><span class="pill">Cuota: <strong>8</strong> dinero negro/día</span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Emite Humo (+10% contagio a viviendas vecinas) y Ruido, y pesa mucho (6). Permite electrificar torres grandes sin depender solo de los bordes.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>+25 Electricidad/día</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd><strong>Humo:</strong> Se extiende a los módulos adyacentes y añade +10% de riesgo de enfermedad a las viviendas tocadas. Se disipa automáticamente en Las Azoteas (pisos 14 a 29).<br><strong>Ruido:</strong> Marca ambiental emitida a módulos vecinos por maquinaria, bombas y talleres.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Sepáralo de las viviendas o colócalo en Las Azoteas, donde el viento disipa el humo automáticamente.</dd>
+  </dl>
+</article>
+
+<article class="module" id="noodle_stall">
+  <div class="sprite-frame">
+    <img src="sprites/noodle_stall.png" alt="Corte transversal de Puesto de fideos">
+  </div>
+  <div class="module-head">
+    <h3>Puesto de fideos</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Produce 10 de comida y 4 de dinero negro al día con 2 trabajadores.</p>
+  <div class="stat-row"><span class="pill"><strong>10</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>10</strong> ticks</span><span class="pill">Peso <strong>3</strong> / Carga <strong>10</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>2</strong></span><span class="pill">Electricidad: <strong>1</strong></span><span class="pill">Agua: <strong>2</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Es el sustento principal de la población. Si está conectado peatonalmente a la Cámara del consejo, su comida entra a la reserva global; si queda aislado, solo alimenta a su propio sector.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>+4 Dinero negro/día, +10 Comida/día</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd><strong>Calor comunitario:</strong> Aura vecinal emitida a cuartos adyacentes por espacios de encuentro y comida.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Mantén siempre puestos suficientes para cubrir 1 comida por habitante al día (o 70% con Sopa aguada).</dd>
+  </dl>
+</article>
+
+<article class="module" id="roof_garden">
+  <div class="sprite-frame">
+    <img src="sprites/roof_garden.png" alt="Corte transversal de Huerto de azotea">
+  </div>
+  <div class="module-head">
+    <h3>Huerto de azotea</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Huerto en techo libre: genera 8 de comida al día sin gastar electricidad y aporta +10 de condiciones de vida a viviendas adyacentes.</p>
+  <div class="stat-row"><span class="pill"><strong>14</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>12</strong> ticks</span><span class="pill">Peso <strong>3</strong> / Carga <strong>4</strong></span><span class="pill">Construir encima: <strong>No</strong></span><span class="pill">Trabajadores: <strong>2</strong></span><span class="pill">Agua: <strong>4</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Consume 4 de agua al día y no permite construir encima. Mejora la salud indirectamente al elevar las condiciones de vida locales.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Solo en techo libre: no permite nada construido encima.</dd>
+    <dt>Producción diaria</dt>
+    <dd>+8 Comida/día</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Combínalo junto a viviendas en pisos altos con buena presión de agua.</dd>
+  </dl>
+</article>
+
+<article class="module" id="plastic_shop">
+  <div class="sprite-frame">
+    <img src="sprites/plastic_shop.png" alt="Corte transversal de Taller de plástico">
+  </div>
+  <div class="module-head">
+    <h3>Taller de plástico</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Taller intensivo de 4 trabajadores: produce 10 de chatarra y 12 de dinero negro al día.</p>
+  <div class="stat-row"><span class="pill"><strong>16</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>14</strong> ticks</span><span class="pill">Peso <strong>5</strong> / Carga <strong>12</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>4</strong></span><span class="pill">Electricidad: <strong>3</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Exige mucha electricidad (3) y emite Humo y Ruido. Con la ley Turnos de 24 horas su producción sube +40%.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>+12 Dinero negro/día, +10 Chatarra/día</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd><strong>Humo:</strong> Se extiende a los módulos adyacentes y añade +10% de riesgo de enfermedad a las viviendas tocadas. Se disipa automáticamente en Las Azoteas (pisos 14 a 29).<br><strong>Ruido:</strong> Marca ambiental emitida a módulos vecinos por maquinaria, bombas y talleres.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Aléjalo de las viviendas y asegúrate de tener suficiente capacidad en tus Nodos eléctricos.</dd>
+  </dl>
+</article>
+
+<article class="module" id="scrap_sorting">
+  <div class="sprite-frame">
+    <img src="sprites/scrap_sorting.png" alt="Corte transversal de Clasificación de chatarra">
+  </div>
+  <div class="module-head">
+    <h3>Clasificación de chatarra</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Taller básico disponible desde el Día 1: con solo 1 trabajador produce 6 de chatarra al día sin humo.</p>
+  <div class="stat-row"><span class="pill"><strong>12</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>10</strong> ticks</span><span class="pill">Peso <strong>4</strong> / Carga <strong>14</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>1</strong></span><span class="pill">Electricidad: <strong>1</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Sostiene el mantenimiento diario del bloque y tu ritmo de construcción sin depender únicamente de comprar chatarra en el mercado negro. Acepta trabajadores auxiliares si apruebas Ductos infantiles.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>+6 Chatarra/día</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd><strong>Ruido:</strong> Marca ambiental emitida a módulos vecinos por maquinaria, bombas y talleres.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Construye al menos uno temprano para que el mantenimiento por envejecimiento no te vacíe la chatarra.</dd>
+  </dl>
+</article>
+
+  </div>
+</section>
+
+<section class="cat-section" id="cat-service">
+  <h2>Servicios, orden y gobierno</h2>
+  <p class="cat-intro">Clínicas, vigilancia, espacios comunitarios y la Cámara del consejo donde se guarda la comida y se votan leyes.</p>
+  <div class="module-grid">
+<article class="module" id="clinic_unlicensed">
+  <div class="sprite-frame">
+    <img src="sprites/clinic_unlicensed.png" alt="Corte transversal de Clínica sin licencia">
+  </div>
+  <div class="module-head">
+    <h3>Clínica sin licencia</h3>
+    <a class="badge warn" href="leyes.html#law_black_dentists">Requiere ley: Dentistas clandestinos</a>
+  </div>
+  <p>Clínica clandestina desbloqueada por Dentistas clandestinos. Sin coste diario en dinero negro.</p>
+  <div class="stat-row"><span class="pill"><strong>14</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>12</strong> ticks</span><span class="pill">Peso <strong>3</strong> / Carga <strong>10</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>2</strong></span><span class="pill">Electricidad: <strong>2</strong></span><span class="pill">Agua: <strong>2</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Mientras esté operativa con sus 2 trabajadores, electricidad y agua, reduce el riesgo de enfermedad en -8% y aumenta la probabilidad de curación en +20%.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Excelente primera defensa contra brotes cuando aún no puedes pagar una Clínica formal.</dd>
+  </dl>
+</article>
+
+<article class="module" id="clinic_proper">
+  <div class="sprite-frame">
+    <img src="sprites/clinic_proper.png" alt="Corte transversal de Clínica formal">
+  </div>
+  <div class="module-head">
+    <h3>Clínica formal</h3>
+    <a class="badge warn" href="leyes.html#law_smuggled_meds">Requiere ley: Medicinas de contrabando</a>
+  </div>
+  <p>Clínica completa desbloqueada por Medicinas de contrabando. Cuesta 10 de dinero negro al día.</p>
+  <div class="stat-row"><span class="pill"><strong>24</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>18</strong> ticks</span><span class="pill">Peso <strong>4</strong> / Carga <strong>12</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>3</strong></span><span class="pill">Electricidad: <strong>3</strong></span><span class="pill">Agua: <strong>3</strong></span><span class="pill">Cuota: <strong>10</strong> dinero negro/día</span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Operativa con 3 trabajadores, reduce el contagio en -15%, aumenta la curación en +35% y suma +2 diarios a las Condiciones de vida globales.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Prioriza mantenerla con personal sano, agua y luz; si se queda sin un trabajador o sin red, sus bonos no aplican esa noche.</dd>
+  </dl>
+</article>
+
+<article class="module" id="watch_post">
+  <div class="sprite-frame">
+    <img src="sprites/watch_post.png" alt="Corte transversal de Puesto de vigilancia">
+  </div>
+  <div class="module-head">
+    <h3>Puesto de vigilancia</h3>
+    <a class="badge warn" href="leyes.html#law_neighbor_watch">Requiere ley: Vigilancia vecinal</a>
+  </div>
+  <p>Puesto vecinal desbloqueado por Vigilancia vecinal.</p>
+  <div class="stat-row"><span class="pill"><strong>10</strong> chatarra</span><span class="pill">Ancho: <strong>1 celda</strong></span><span class="pill">Obra: <strong>10</strong> ticks</span><span class="pill">Peso <strong>3</strong> / Carga <strong>12</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>2</strong></span><span class="pill">Electricidad: <strong>1</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Suma +3 de Control, reduce -2 de Corrupción al día y baja el crimen en -15 por noche en un radio de 3 pisos. También permite ejecutar Redadas y liberar módulos ocupados por pandillas.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Reparte puestos cada 6 pisos para cubrir toda la altura de la torre.</dd>
+  </dl>
+</article>
+
+<article class="module" id="triad_den">
+  <div class="sprite-frame">
+    <img src="sprites/triad_den.png" alt="Corte transversal de Guarida de la tríada">
+  </div>
+  <div class="module-head">
+    <h3>Guarida de la tríada</h3>
+    <a class="badge warn" href="leyes.html#law_triad_pact">Requiere ley: Pacto con la tríada</a>
+  </div>
+  <p>Guarida desbloqueada por Pacto con la tríada. Cuesta 0 de chatarra construirla y 15 de dinero negro al día.</p>
+  <div class="stat-row"><span class="pill"><strong>0</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>4</strong> ticks</span><span class="pill">Peso <strong>3</strong> / Carga <strong>10</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Electricidad: <strong>1</strong></span><span class="pill">Cuota: <strong>15</strong> dinero negro/día</span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>No requiere trabajadores: da +6 de Control diario, pero suma +4 de Corrupción al día y emite aura de Crimen (+15 en pisos cercanos).</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd><strong>Crimen:</strong> Aumenta el crimen del piso en +15 por noche en los pisos donde alcanza a módulos vecinos.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Sirve para frenar una caída de Control de emergencia, pero vigila que la Corrupción no llegue al 100% (Golpe en la sombra).</dd>
+  </dl>
+</article>
+
+<article class="module" id="community_hall">
+  <div class="sprite-frame">
+    <img src="sprites/community_hall.png" alt="Corte transversal de Salón comunitario">
+  </div>
+  <div class="module-head">
+    <h3>Salón comunitario</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Espacio vecinal que fortalece la convivencia del bloque.</p>
+  <div class="stat-row"><span class="pill"><strong>18</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>14</strong> ticks</span><span class="pill">Peso <strong>3</strong> / Carga <strong>8</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>1</strong></span><span class="pill">Electricidad: <strong>2</strong></span><span class="pill">Agua: <strong>1</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Aporta +5 de Cohesión global y emite Calor comunitario a módulos cercanos.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Cualquier celda con soporte válido debajo (o planta baja).</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd><strong>Calor comunitario:</strong> Aura vecinal emitida a cuartos adyacentes por espacios de encuentro y comida.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Muy útil para compensar leyes impopulares o rachas de crisis antes de caer en Revuelta.</dd>
+  </dl>
+</article>
+
+<article class="module" id="council_chamber">
+  <div class="sprite-frame">
+    <img src="sprites/council_chamber.png" alt="Corte transversal de Cámara del consejo">
+  </div>
+  <div class="module-head">
+    <h3>Cámara del consejo</h3>
+    <span class="badge good">Disponible sin ley</span>
+  </div>
+  <p>Sede única del Consejo Interno: almacena la reserva global de comida y habilita las votaciones de leyes cada 3 días.</p>
+  <div class="stat-row"><span class="pill"><strong>15</strong> chatarra</span><span class="pill">Ancho: <strong>2 celdas</strong></span><span class="pill">Obra: <strong>14</strong> ticks</span><span class="pill">Peso <strong>3</strong> / Carga <strong>12</strong></span><span class="pill">Construir encima: <strong>Sí</strong></span><span class="pill">Trabajadores: <strong>1</strong></span><span class="pill">Electricidad: <strong>2</strong></span></div>
+  <dl class="detail-list">
+    <dt>Cómo afecta al bloque</dt>
+    <dd>Si es destruida por colapso o incendio, la comida guardada no desaparece pero queda completamente bloqueada hasta reconstruir la Cámara y volverla operativa; las sesiones del Consejo también se pausan.</dd>
+    <dt>Dónde se construye</dt>
+    <dd>Máximo 1 en toda la torre.</dd>
+    <dt>Producción diaria</dt>
+    <dd>Ninguna</dd>
+    <dt>Auras y efectos vecinales</dt>
+    <dd>Sin auras negativas ni vecinales.</dd>
+    <dt>Consejo de obra</dt>
+    <dd>Cuídala como el corazón de la torre: protégela de sobrecargas, fuego y colapsos superiores.</dd>
+  </dl>
+</article>
+
+  </div>
+</section>
+
+
+  </main>
+  <footer class="site">
+    <div class="wrap footer-row">
+      <span>Kowloon Vertical — Guía del jugador sincronizada con las reglas del juego.</span>
+      <span class="footer-links">
+        <a href="gdd.html">Documento de diseño completo (GDD)</a>
+        <a href="baseline.html">Referencia de simulación</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
