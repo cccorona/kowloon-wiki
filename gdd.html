@@ -21,7 +21,7 @@
   </nav>
   <main class="wrap">
 <h1>GAME DESIGN DOCUMENT (GDD) — <em>KOWLOON VERTICAL</em></h1>
-<p><strong>Versión:</strong> 1.12 (Especificación Cerrada y 100% Determinista) <strong>Autor:</strong> Equipo de Diseño (Solo Dev + Pipeline IA) <strong>Última actualización:</strong> Diciembre 2026</p>
+<p><strong>Versión:</strong> 1.15 (Especificación Cerrada y 100% Determinista) <strong>Autor:</strong> Equipo de Diseño (Solo Dev + Pipeline IA) <strong>Última actualización:</strong> Diciembre 2026</p>
 <hr>
 <h2>1. VISIÓN GENERAL, PERSPECTIVA Y REGLAS DE DETERMINISMO</h2>
 <h3>1.1 Elevator Pitch</h3>
@@ -77,6 +77,7 @@
 <div class="table-wrap"><table><thead><tr><th><code>ScenarioId</code></th><th>Duración Est.</th><th>Mecánica que Enseña</th><th>Condición de Victoria</th></tr></thead><tbody><tr><td><code>SCEN_01_BLACKOUT</code></td><td>15 min</td><td>Corte transversal, redes de agua/luz, escaleras y humo. <em>(Demo itch.io)</em></td><td>Sobrevivir 7 días con <code>POP &gt;= 20</code> y <code>0</code> sectores aislados.</td></tr><tr><td><code>SCEN_02_HEAVY_SKY</code></td><td>20 min</td><td>Estrés estructural, vigas, voladizos y gestión de Tifones.</td><td>Construir hasta el piso <code>Y = 15</code> y resistir 1 Tifón sin colapso.</td></tr><tr><td><code>SCEN_03_SHADOW_STATE</code></td><td>30 min</td><td>Consejo de Gobierno, leyes, corrupción y pandillas.</td><td>Mantener <code>CORRUPTION &lt; 40%</code> durante 12 días bajo extorsión.</td></tr><tr><td><code>MODE_ENDLESS</code></td><td>Infinita</td><td><strong>El juego principal.</strong> Todas las mecánicas activas + escalado infinito.</td><td>Sobrevivir la mayor cantidad de días posible.</td></tr></tbody></table></div>
 <h3>2.2 Estado Inicial Exacto de <code>MODE_ENDLESS</code> (<code>DAY = 1, TICK = 0, PAUSED = true</code>)</h3>
 <ul>
+<li><strong>Terreno inicial:</strong> 10 columnas edificables, de X0 a X9. Se aplica la progresión de §3.1.1.</li>
 <li><strong>Recursos iniciales:</strong> <code>SCRAP = 80</code>, <code>BLACK_MONEY = 60</code>, <code>FOOD = 30</code>, <code>WATER = 20</code>, <code>POPULATION = 12</code>.</li>
 <li><strong>Ejes sociales iniciales:</strong> <code>COHESION = 50</code>, <code>CONTROL = 50</code>, <code>LIVING_CONDITIONS = 50</code>, <code>CORRUPTION = 10</code>, <code>REVOLT_TICKS = 0</code>, <code>REJECT_STREAK = 0</code>, <code>ESCALATION_TIER = 0</code>, <code>WeatherState = DRIZZLE_NORMAL</code>.</li>
 <li><strong>Módulos preconstruidos (<code>state = OPERATIONAL</code>, <code>INTEGRITY = 100</code>, <code>isOnFire = false</code>):</strong></li>
@@ -94,6 +95,14 @@
 <li><code>POP_ID 5..8</code> $\rightarrow$ <code>HOME_MODULE_ID = 8</code></li>
 <li><code>POP_ID 9..12</code> $\rightarrow$ <code>HOME_MODULE_ID = 9</code></li>
 </ul>
+<p>#### 2.2.1 Registro de habitantes (SPEC-11, entrega 03A)</p>
+<p>Cada habitante tiene un <code>person_id</code> permanente, independiente del <code>POP_ID</code> usado por todos los algoritmos de simulación. En una partida nueva las fichas 1 a 12 son los fundadores en orden inicial, incluido Chen en la primera. Los siguientes reciben el próximo número consecutivo desde el 13 en orden de llegada. Nunca se reutiliza una ficha. Al entrar se registra el día y al salir se archivan su ficha, el día y el tipo de baja antes de retirar al vecino.</p>
+<p>El catálogo de presentación usa la semilla y la ficha para identificar nombre, edad de referencia, personalidad, oficio anterior y preferencia. Los doce fundadores además tienen una historia propia. El trabajo, el domicilio y la salud se consultan en el estado real. Estos datos narrativos no alteran asignaciones, salud, economía, probabilidades ni el consumo de ninguno de los cinco flujos aleatorios.</p>
+<p>El guardado 3 conserva los identificadores, el próximo número y las bajas. En formatos 1 y 2 solo se catalogan los vecinos presentes, por orden de POP_ID, desde la ficha 13. Se indica que se desconoce la llegada original. Un identificador reutilizable no acredita la condición de fundador. No se reconstruyen personas ausentes. Se conserva el terreno de §3.1.1.</p>
+<p>#### 2.2.2 Voces del barrio y cuaderno (SPEC-08 y SPEC-11, entrega 03B)</p>
+<p>Chen Wai es la ficha 1. Puede trabajar, enfermar, marcharse y fallecer con las mismas reglas que cualquier vecino. Solo puede dar consejos en persona mientras esté presente. El cuaderno conserva las explicaciones sobre reparto, turnos, tiempo, bombeo y electricidad. Si Chen falta, distingue la marcha del fallecimiento según su registro y muestra únicamente apuntes generales. Una partida sin ficha fundadora conserva la ayuda sin atribuirle un consejero vivo.</p>
+<p>Los consejos de inicio siguen el progreso del jugador. Los avisos de falta de presión y cortes eléctricos habilitan las páginas correspondientes, incluso después del día 1. Una emergencia tiene prioridad sobre el consejo. El objeto opcional <code>notes</code> del guardado 3 conserva consultas, descartes y progreso fuera del estado simulado. Si falta, se inicia un cuaderno nuevo.</p>
+<p>Los testimonios de la ficha describen problemas reales del vecino. El parte ofrece una voz actual al consultarlo. Se elige la primera persona afectada en orden de población y, si nadie presenta problemas, se alternan los residentes por día desde la primera noche. El carácter cambia lo que dicen y piden. Las frases no crean compromisos, modificadores ni tiradas de azar.</p>
 <h3>2.3 Escalado de Dificultad (<code>ESCALATION_TIER</code>) y Mantenimiento</h3>
 <p>Cada <code>10</code> días sobrevividos en <code>MODE_ENDLESS</code>, <code>ESCALATION_TIER</code> aumenta en <code>+1</code>:</p>
 <ul>
@@ -114,6 +123,10 @@
 <li><code>HEAVY_RAIN</code>: <code>20%</code> prob. diaria (<code>PRNG_WEATHER</code>) si no hay Crisis climática, dura <code>1</code> día. <code>RAIN_CATCHER</code> produce <code>18 WATER/día</code>.</li>
 <li><code>TYPHOON</code>: Activo durante <code>CRISIS_TYPHOON</code>. <code>RAIN_CATCHER</code> produce <code>18 WATER/día</code>.</li>
 </ul>
+<p>#### 3.1.1 Terreno edificable y progresión vertical (SPEC-09)</p>
+<p>La huella física sigue siendo de 16 × 30. El ancho edificable restringe todas las plantas de las partidas nuevas de <code>MODE_ENDLESS</code>. Los escenarios conservan su terreno. El límite de parcela no es un borde físico para tifones, cargas, redes ni presión. La vista previa y la construcción comprueban la huella completa <code>X + W &lt;= buildable_width</code> después de los límites físicos y antes de ocupar celdas, gastar chatarra o asignar ID.</p>
+<div class="table-wrap"><table><thead><tr><th>Ancho vigente</th><th>Piso exacto que debe funcionar una noche</th><th>Ancho al amanecer</th></tr></thead><tbody><tr><td>10</td><td>Y4</td><td>12</td></tr><tr><td>12</td><td>Y7</td><td>14</td></tr><tr><td>14</td><td>Y10</td><td>16</td></tr></tbody></table></div>
+<p>Se evalúa solo el siguiente hito, como máximo uno por noche, sin saltos. Cada concesión es permanente y gratuita. Demoler, perder altura o reconstruir no la revoca ni repite. El ancho es el único dato persistente de progreso, forma parte de la huella determinista y se conserva al guardar y cargar. Los guardados de formato 1 conservan las 16 columnas que ya tenían. Desde el formato 2 se exige uno de los cuatro anchos de la tabla.</p>
 <h3>3.2 Modificadores Ambientales por Altura (<code>Y</code>)</h3>
 <div class="table-wrap"><table><thead><tr><th>Altura (<code>Y</code>)</th><th><code>SUNLIGHT</code></th><th><code>HUMIDITY</code></th><th><code>WIND_EXPOSURE</code></th><th>Impacto Directo</th></tr></thead><tbody><tr><td><code>0..3</code> (El Pozo)</td><td><code>0</code></td><td><code>80%</code></td><td><code>0%</code></td><td>Viviendas aquí sufren <code>-10</code> a <code>LOCAL_LIVING</code>.</td></tr><tr><td><code>4..13</code> (El Laberinto)</td><td><code>40%</code></td><td><code>30%</code></td><td><code>20%</code></td><td>Sin penalización ambiental base.</td></tr><tr><td><code>14..29</code> (Las Azoteas)</td><td><code>100%</code></td><td><code>0%</code></td><td><code>100%</code></td><td>Disipa <code>SMOKE</code> automáticamente. Vulnerable al daño completo de Tifones.</td></tr></tbody></table></div>
 <h3>3.3 Física Estructural y Regla Estricta de Soporte</h3>
@@ -227,8 +240,12 @@
 <li><strong>Daño Estructural:</strong> Módulos <code>OVERLOADED</code> pierden <code>-10 INTEGRITY</code>; resuelve colapsos en cadena, <code>RECALC_NETWORKS()</code> y <code>CHECK_GAME_OVER()</code>.</li>
 <li><strong>Nuevos Incendios:</strong> <code>POWER_JUNCTION</code> sobrecargados tiran <code>25%</code> (<code>PRNG_FIRE</code>) para <code>isOnFire = true</code>.</li>
 <li><strong>Leyes y Coste Político:</strong> Suma efectos pasivos diarios, <code>-2 COHESION</code> (si $\ge 3$ leyes impopulares) y la fricción de ejes (<code>COHESION</code>/<code>CONTROL</code> <code>&gt; 70</code> → <code>-1</code>; <code>CORRUPTION &lt; 10</code> → <code>+1</code>), aplica <code>clamp [0, 100]</code> una vez. Si <code>CONTROL == 0</code> entonces <code>ctrl_zero_days += 1</code>; si no, <code>ctrl_zero_days = 0</code>. Si <code>ctrl_zero_days &gt;= CTRL_ZERO_REVOLT_DAYS</code> (<code>3</code>), derrota <code>REVOLT</code>. Evalúa accidentes (<code>PRNG_ACCIDENTS</code>, efecto en <code>Día N+1</code>) y ejecuta <code>CHECK_GAME_OVER()</code>.</li>
-<li><strong>Nuevo Día:</strong> <code>DAY += 1</code>, sortea <code>WeatherState</code> (<code>PRNG_WEATHER</code>) y dispara <code>MORNING_EVENT</code> en orden estricto de cola: <strong>1) <code>CrisisId</code> $\rightarrow$ 2) Oleada de Migrantes $\rightarrow$ 3) Propuesta del Consejo</strong> (si <code>COUNCIL_CHAMBER</code> está operativo).</li>
+<li><strong>Nuevo Día:</strong> Antes de incrementar el día, resolver la concesión de §7.2.1. <code>DAY += 1</code>, sortea <code>WeatherState</code> (<code>PRNG_WEATHER</code>) y dispara <code>MORNING_EVENT</code> en orden estricto de cola: <strong>1) <code>CrisisId</code> $\rightarrow$ 2) Oleada de Migrantes $\rightarrow$ 3) Propuesta del Consejo</strong> (si <code>COUNCIL_CHAMBER</code> está operativo).</li>
 </ol>
+<hr>
+<h3>7.2.1 Una vivienda funcional durante la noche</h3>
+<p>Seguir por <code>MODULE_ID</code> las viviendas del piso objetivo desde el inicio de la resolución hasta el final del paso 11. Una misma vivienda debe mantenerse operativa, con al menos un residente, acceso peatonal y presión de agua. Comprobar al entrar y tras las fases que pueden cambiar estas condiciones. En el reparto del paso 4 debe recibir su agua. Un apartamento estándar requiere además electricidad. Una jaula requiere la ley que autoriza su construcción y no consume electricidad. Ningún otro módulo acredita el hito.</p>
+<p>Un fallo transitorio descarta esa vivienda para esa noche. Si al menos una supera todos los controles, abrir las dos columnas siguientes. Si se interrumpe la noche por derrota no se concede terreno. Registrar el resultado o el motivo del fallo en el parte. Las llegadas del amanecer solo cuentan desde la noche siguiente. No cambiar la asignación de residentes ni los flujos aleatorios.</p>
 <hr>
 <h2>8. CRISIS, BLOQUEO MODAL Y DERROTA INMEDIATA</h2>
 <ul>
